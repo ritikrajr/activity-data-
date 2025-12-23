@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Activity Logger</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #f4f6f8;
+}
+
+h1 {
+    text-align: center;
+}
+
+.category-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.category-name {
+    width: 200px;
+    font-weight: bold;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.circle-btn {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: none;
+    background: #007bff;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.circle-btn:active {
+    transform: scale(0.95);
+}
+</style>
+</head>
+
+<body>
+
+<h1>📊 Activity Logger</h1>
+
+<label><b>User / Vehicle ID:</b></label><br>
+<input id="userId" placeholder="Enter ID" style="padding:8px;width:200px">
+<br><br>
+
+<!-- CATEGORY 1 -->
+<div class="category-row">
+    <div class="category-name">Vehicle State</div>
+    <div class="buttons">
+        <button class="circle-btn" onclick="logEvent('Vehicle State','Start Engine')">Start</button>
+        <button class="circle-btn" onclick="logEvent('Vehicle State','Idle')">Idle</button>
+        <button class="circle-btn" onclick="logEvent('Vehicle State','Stop Engine')">Stop</button>
+    </div>
+</div>
+
+<!-- CATEGORY 2 -->
+<div class="category-row">
+    <div class="category-name">Driving Behaviour</div>
+    <div class="buttons">
+        <button class="circle-btn" onclick="logEvent('Driving Behaviour','Accelerate')">Accel</button>
+        <button class="circle-btn" onclick="logEvent('Driving Behaviour','Cruise')">Cruise</button>
+        <button class="circle-btn" onclick="logEvent('Driving Behaviour','Decelerate')">Decel</button>
+    </div>
+</div>
+
+<!-- CATEGORY 3 -->
+<div class="category-row">
+    <div class="category-name">Indoor Activity</div>
+    <div class="buttons">
+        <button class="circle-btn" onclick="logEvent('Indoor Activity','Cooking')">Cooking</button>
+        <button class="circle-btn" onclick="logEvent('Indoor Activity','Cleaning')">Cleaning</button>
+        <button class="circle-btn" onclick="logEvent('Indoor Activity','Sleeping')">Sleep</button>
+    </div>
+</div>
+
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxigN3xo2DRYbK2k58bNSUANhKY0RBpQDNE2Q1CI-PIglOAgEEw3mjO-UKPiE-qD5Lz/exec";
+
+function logEvent(category, subcategory) {
+    const userId = document.getElementById("userId").value;
+
+    if (!userId) {
+        alert("Please enter User / Vehicle ID");
+        return;
+    }
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({
+            user_id: userId,
+            category: category,
+            subcategory: subcategory
+        })
+    })
+    .then(() => alert(`Logged: ${subcategory}`))
+    .catch(() => alert("Error sending data"));
+}
+</script>
+
+</body>
+</html>
